@@ -102,7 +102,8 @@ p <- wrap_plots(list(plot_panel("A"),
                      plot_panel("C")),
                 ncol = 2) +
   guide_area() +
-  plot_layout(guides = "collect") &
+  plot_layout(guides = "collect") +
+  plot_annotation(tag_levels = list(c("(a)", "(b)", "(c)", "(d)")))&
   theme(legend.position      = "bottom",
         legend.justification = c(0.5, 0.5),
         legend.title         = element_text(size = 9, hjust = 0.5),
