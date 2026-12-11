@@ -1,6 +1,7 @@
 #-------------------INFO--------------------------------------------------------
 #calculates area for future predictions for Thornthwaite climate classes 
-#-------------------SETUP-------------------------------------------------------
+#-------------------------------------------------------------------------------
+#PACKAGES ======================================================================
 #load required packages
 library(terra)
 library(sf)
@@ -9,8 +10,9 @@ library(openxlsx)
 #source for functions for area 
 source("Thornthwaite/R/functions_area.R")
 
+#DATA ==========================================================================
 #read in islands
-islands <- st_read("HI_KGC layers/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
+islands <- st_read("Data/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
 st_transform(islands, "EPSG:4326")
 
 #read in future climatologies
@@ -44,9 +46,9 @@ all_ssp <- list(ssp126_mid_thorn,
                 ssp585_end_thorn)
 lapply(all_ssp, project, "EPSG:4326", method = "near")
 
-#-------------------CALCULATE STATS---------------------------------------------
+#CALCULATE STATS ===============================================================
 all_ssp_stats_statewide <- lapply(all_ssp, calc_class_areas)
 
-#-------------------EXPORT DATA-------------------------------------------------
+#EXPORT ======================================================================
 openxlsx::write.xlsx(all_ssp_stats_statewide, file = 
                        "Holdridge/results/thorn_statewide_stats_future.xlsx", overwrite = TRUE)

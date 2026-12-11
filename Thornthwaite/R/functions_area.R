@@ -1,9 +1,10 @@
-#--------INFO------------------------------------------------------------------
+#--------INFO-------------------------------------------------------------------
 #functions for calculating area for Thornthwaite climate classes 
-#--------PACKAGES---------------------------------------------------------------
+#-------------------------------------------------------------------------------
+# PACAKGES =====================================================================
 library(terra)
 
-# calculate area of each kg class (entire state)
+#function to calculate area for 1 group 
 calc_class_areas <- function(thorn) { 
   areas <- terra::expanse(thorn, unit = "km", byValue = TRUE)
   
@@ -22,7 +23,7 @@ calc_class_areas <- function(thorn) {
   
 }
 
-# calculate area of each kg class by island 
+##function to calculate area by polygon
 calc_class_areas_by_poly <- function(shp, ID_column, ID_of_interest, raster){
   poly <- shp %>% 
     dplyr::filter(!!rlang::sym(ID_column) == ID_of_interest)  
