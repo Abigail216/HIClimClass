@@ -1,10 +1,5 @@
 KoppenGeigerClassifications/data
 KoppenGeigerClassifications/results/*
-KoppenGeigerClassifications/SFIG_climdiv_kgc.R
-KoppenGeigerClassifications/SFIG_future_stats_byisland_assembly.R
-KoppenGeigerClassifications/T1_assembly.R
-KoppenGeigerClassifications/T4_assembly.R
-KoppenGeigerClassifications/figure3a_assembly_kg.R
 Holdridge/data
 Holdridge/results/*
 Intersection/results/
@@ -20,6 +15,7 @@ Thornthwaite/T6_assemblyTHORNTHWAITE.R
 Thornthwaite/fig3c_assembly_thorn.R
 Thornthwaite/original_code/
 Holdridge/original_code/
+KoppenGeigerClassifications/original_code/
 Data/
 Data/*
 Holdridge/fig3b_assembly_hold.R
