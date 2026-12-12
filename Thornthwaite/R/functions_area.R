@@ -3,34 +3,49 @@
 #-------------------------------------------------------------------------------
 #PACAKGES =====================================================================
 library(terra)
-
-#function to calculate area for 1 group 
-calc_class_areas <- function(thorn) { 
-  areas <- terra::expanse(thorn, unit = "km", byValue = TRUE)
+library(exactextractr)
+library(purrr)
+#summarize area by zones function 
+summarize_zone_area <- function(data, summary, name, area_sqkm, suffix, group) {
+  summary$zone_name <- name
+  summary$zone_area <- area_sqkm
   
-  key <- thorn_key
-  
-  out <- data.frame(
-    class_code = areas$value, 
-    class_name = key$class_label[match(areas$value, key$color_id)],
-    area_km_2 = round(areas$area)
+  out <- exact_extract(
+    data, summary,
+    function(df) {
+      df |>
+        filter(!is.na(value)) |>
+        group_by(zone_name, zone_area, value) |>
+        summarise(area = round((sum(coverage_area) / 1e6), 4), .groups = "drop") |>
+        mutate(pct_zone = round((100 * area / zone_area), 4))
+    },
+    coverage_area = TRUE,
+    include_cols  = c("zone_name", "zone_area"),
+    summarize_df  = TRUE,
+    progress      = FALSE
   )
   
-  
-  out$percent <- round(100 * out$area_km_2 / sum(out$area_km_2), 2)
-  
-  out
-  
-}
+  out |>
+    rename(!!paste0("", group) := zone_name,
+           area_sq_km = zone_area,
+           !!paste0("area_", suffix) := area,
+           !!paste0("pct_",  suffix) := pct_zone)}
 
-##function to calculate area by polygon
-calc_class_areas_by_poly <- function(shp, ID_column, ID_of_interest, raster){
-  poly <- shp %>% 
-    dplyr::filter(!!rlang::sym(ID_column) == ID_of_interest)  
-  mask <- terra::mask(raster, poly)
-  areas <- calc_class_areas(mask)
-  out <- areas %>%
-    select(class_code, area_km_2, percent)
+#function to summarize area 
+summarize_state_area <- function(data, state, suffix) {
+  out <- exact_extract( 
+    data, state,
+    coverage_area = TRUE
+  )[[1]] |>
+    filter(!is.na(value)) |>
+    group_by(value) |>
+    summarise(area = sum(coverage_area) / 1e6, .groups = "drop") |>
+    mutate(
+      area_sq_km = state$area_sq_km,
+      pct_state  = 100 * area / area_sq_km
+    ) |>
+    select(value, area, pct_state)
   
-  out 
-}
+  rename(out,
+         "area_{suffix}" := area,
+         "pct_state_{suffix}" := pct_state)}
