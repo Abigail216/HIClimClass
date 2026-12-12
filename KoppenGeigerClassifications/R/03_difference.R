@@ -1,10 +1,15 @@
+#--------INFO-------------------------------------------------------------------
+#
+#-------------------------------------------------------------------------------
+# PACKAGES =====================================================================
 library(terra)
 library (tmap)
 library (macroBiome)
-
+#functions source 
 source("KoppenGeigerClassifications/R/functions_difference.R")
 
-# load all of the koppen geiger classification files 
+# DATA =========================================================================
+#load all of the koppen geiger classification files 
 files <- list.files("KoppenGeigerClassifications/results/classifications/all", pattern = "\\.tif$", full.names = TRUE)
 kg <- lapply(files, rast)
 names(kg) <-  sub("_kgc$", "", tools::file_path_sans_ext(basename(files)))
@@ -13,6 +18,7 @@ major_files <- list.files("KoppenGeigerClassifications/results/classifications/m
 kg_major <- lapply(major_files, rast)
 names(kg_major) <-  sub("_major$", "", tools::file_path_sans_ext(basename(major_files)))
 
+# ANALYSIS =====================================================================
 #mask for pixels 
 valid <- Reduce(`&`, lapply(kg, \(r) !is.na(r)))
 kg <- lapply(kg, mask, valid, maskvalues = 0)

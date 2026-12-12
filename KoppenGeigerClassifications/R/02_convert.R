@@ -1,7 +1,11 @@
+#--------INFO-------------------------------------------------------------------
+#
+#-------------------------------------------------------------------------------
+# PACKAGES =====================================================================
 library(tmap)
 library(terra)
 library(macroBiome)
-
+#functions source 
 source("KoppenGeigerClassifications/R/functions_classify.R")
 
 major_dir <- "KoppenGeigerClassifications/results/classifications/major"

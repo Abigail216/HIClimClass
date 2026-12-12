@@ -1,16 +1,19 @@
-#-------------------SETUP-------------------------------------------------------
+#--------INFO-------------------------------------------------------------------
+#
+#-------------------------------------------------------------------------------
+# PACKAGES =====================================================================
 library(terra)
 library(tmap)
 library(macroBiome)
-
+#functions source 
 source("KoppenGeigerClassifications/R/functions_classify.R")
 
-#------------------3-LETTER CLASSES--------------------------------------------
-
-#legacy climatologies 
+# 3-LETTER CLASSES =============================================================
+# legacy climatologies 
 legacy_temp <- load_source("KoppenGeigerClassifications/data/temperature/legacy",
                             "legacy_climatology_mean_air_temperature_mean_monthly_statewide_%s.tif", 
                             "lower", "T")
+#can we remove this as we are not including legacy stuff? 
 legacy_prcp <- load_source("KoppenGeigerClassifications/data/rainfall/legacy",
                             "legacy_climatology_rainfall_mean_monthly_statewide_%s.tif", 
                             "lower", "P")

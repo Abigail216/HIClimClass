@@ -1,21 +1,24 @@
-#----------3-letter classes (codes 1-30 as output by cliKoppenGrid)-------------
-
+#--------INFO-------------------------------------------------------------------
+#
+#-------------------------------------------------------------------------------
+# PACKAGES =====================================================================
 library(macroBiome)
 
+# 3-LETTER CLASSES  ============================================================
+# codes 1-30 as output by cliKoppenGrid
 all_key <- data.frame(
   class_code = 1:30,
   class_name = vegClsNumCodes$Code.KGC[!is.na(vegClsNumCodes$Code.KGC)]
 )
 
-#-------------Major Koppen Geiger class codes-----------------------------------
-
+# MAJOR KOPPEN GEIGER CLASS CODES ==============================================
 major_key <- data.frame(
   class_code = 1:5,
   class_name = c("A", "B", "C", "D", "E")
 )
 
 
-#--------------Colors for 3-letter classes--------------------------------------
+# COLORS FOR 3-LETTER CLASSES ==================================================
 kgc_colors <- c("#9ECAE1",  # Af  - tropical: blues
                 "#4292C6",  # Am
                 "#08519C",  # Aw
@@ -48,7 +51,7 @@ kgc_colors <- c("#9ECAE1",  # Af  - tropical: blues
                 "#636363")  # EF
 
 
-#----------------Colors for major classes---------------------------------------
+# COLORS FOR MAJOR CLASSES =====================================================
 major_colors <- c("#4292C6",  # A - tropical: blue
                   "#D9B44A",  # B - arid: brown/yellow
                   "#C51B8A",  # C - temperate: pink/plum
