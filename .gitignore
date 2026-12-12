@@ -25,3 +25,9 @@ Data/*
 Holdridge/fig3b_assembly_hold.R
 Holdridge/SFIG_climdiv_hold.R
 Holdridge/T5_assemblyHOLDRIDGE.R
+KoppenGeigerClassifications/figure3a_assembly_kg.R
+KoppenGeigerClassifications/SFIG_climdiv_kgc.R
+KoppenGeigerClassifications/SFIG_future_stats_byisland_assembly.R
+KoppenGeigerClassifications/SFIG_KGC_calc_area_stats_future.R
+KoppenGeigerClassifications/T1_assembly.R
+KoppenGeigerClassifications/T4_assembly.R
