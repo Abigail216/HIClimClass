@@ -1,21 +1,30 @@
-#------------------------------PACAKGES-----------------------------------------
+#--------INFO-------------------------------------------------------------------
+# This file includes the function for mapping transitions between two 
+# Koppen-Geiger classifications, over time and between scenarios
+#
+# kgc_transitions - calculates and maps class transitions between two 
+#                   classification rasters, and saves .tif, .png, _codes.csv 
+#                   (transition code to a label that follows a "from | to" 
+#                   structure), and _counts.csv (count of pixels per type of 
+#                   transition)
+#-------------------------------------------------------------------------------
+# PACKAGES =====================================================================
 library(terra)
 library(tmap)
 
 source("KoppenGeigerClassifications/R/00_keys.R")
 
-
-
-
-#-------------------------TRANSITIONS-------------------------------------------
-# Calculates and maps class transitions between two classification maps
-# Saves .png map, .tif map, _codes.csv, and _counts.csv
+# TRANSITIONS ==================================================================
+# Calculates and maps class transitions between two classification rasters. 
+# Each transition is encoded as (from code * 100) + (to code). For example, 
+# Cfb (15) to Cfa (14) = 1514. Cells with no change are 0. 
+#
 # Inputs: 
-#   t1, t2 - classification rasters
+#   t1, t2 - classification rasters (t1 = "from", t2 = "to")
 #   file_name - output path without extension
 #   title - map title
 #   subtitle - map subtitle
-#   key - all_key or major_key depending on if it is 30-class or 5-class
+#   key - all_key (3-letter classes) or major_key (5 major classes)
 
 
 kgc_transitions <- function(t1, t2, file_name, title, subtitle, key) {

@@ -1,5 +1,16 @@
 #--------INFO-------------------------------------------------------------------
+# This file includes lookup tables and map colors for the Koppen-Geiger 
+# classification workflow. 
 #
+# all_key      - codes 1-30 returned by macroBiome::cliKoppenGrid() and their 
+#                class names (Af, Am, etc..) to label classified rasters, 
+#                transition maps, etc.
+# major_key    - codes 1-5 and their class names (major classes: A-E) to label 
+#                classified rasters, transition maps, etc.
+# kgc_colors   - one color per three letter class (used only for quick plots in 
+#                R Studio)
+# major_colors - one color per major class(used only for quick plots in 
+#                R Studio)
 #-------------------------------------------------------------------------------
 # PACKAGES =====================================================================
 library(macroBiome)

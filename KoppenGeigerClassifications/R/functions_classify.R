@@ -1,15 +1,32 @@
-#--------PACKAGES---------------------------------------------------------------
+#--------INFO-------------------------------------------------------------------
+# This file includes functions for the Koppen-Geiger classification workflow: 
+# loading 12 monthly climate rasters, classifying into 3-letter classes,
+# converting into major classes, and saving .tif and .png results. 
+#
+# month_labels     - month labels in the format used in file names
+# load_source      - load 12 monthly rasters into a 12-layer raster
+# classify_kgc     - classifies temperature and precipitation into 3-letter 
+#                    classification and saves a .tif
+# map_kgc          - maps a 3-letter classification and saves a .png
+# run_kgc          - runs the full 3-letter classification workflow
+# to_major         - converts a 3-letter Koppen Geiger map (codes 1-30) to 
+#                    major classes (1-5)
+# map_major        - maps major classification and saves a .png
+# run_major        - runs the full major classification workflow
+#-------------------------------------------------------------------------------
+# PACKAGES =====================================================================
 library(terra)
 library(tmap)
 library(macroBiome)
 
 source("KoppenGeigerClassifications/R/00_keys.R")
 
-#--------DATA LOADING-----------------------------------------------------------
-# Creates month labels in chosen format
+# DATA LOADING =================================================================
+# Creates month labels in the format used in file names
 #
 # Inputs: 
-#   month_format - month format that appears in desired files
+#   month_format - "lower" (january), "title" (January), "abb_lower" (jan),
+#                  "abb" (Jan), "num2" (01), or "num" (1)
 
 month_labels <- function(month_format) {
   switch(month_format,
@@ -23,11 +40,13 @@ month_labels <- function(month_format) {
   )
 }
 
-# Loads 12 monthly rasters for climate variable into one 12-layer SpatRaster
+# Loads 12 monthly rasters into a 12-layer raster
 #
 # Inputs: 
-#   data_dir - Folder with the data files for variable (temp or prcp)
-#   pattern - file name with one %s where the month goes
+#   data_dir - Folder with the monthly data files for climate variable of 
+#              interest
+#   pattern - file naming pattern with one %s where the month goes
+#   month_format - month format used in file names (see month_labels)
 #   prefix - layer name prefix ("P" for precipitation, "T" for temperature)
 
 load_source <- function(data_dir, pattern, month_format, prefix) {
@@ -38,13 +57,13 @@ load_source <- function(data_dir, pattern, month_format, prefix) {
 }
 
 
-#--------------3-LETTER CLASSES-------------------------------------------------
-#Classifies monthly temperature and precipitation into 3-letter Koppen Geiger 
-# classes (codes 1-30 and saves the .tif)
+# 3-LETTER CLASSES =============================================================
+# Classifies monthly temperature and precipitation into 3-letter Koppen-Geiger 
+# classes (codes 1-30) and saves the .tif
 #
 # Inputs:
-#   temp - 12-layer monthly temperature raster
-#   prcp - 12-layer monthly precipitation raster
+#   temp - 12-layer monthly temperature raster (degrees C)
+#   prcp - 12-layer monthly precipitation raster (mm/month)
 #   file_name - output path without extension
 
 classify_kgc <- function (temp, prcp, file_name) {
@@ -54,14 +73,14 @@ classify_kgc <- function (temp, prcp, file_name) {
   result
 }
 
-# Maps 3-letter classification and saves png
+# Maps a 3-letter classification and saves png
+#
 # Inputs: 
-#   result - 3 letter classification raster (ouput of classify_kgc)
+#   result - 3-letter classification raster (ouput of classify_kgc)
 #   file_name - ouput path without extension
 #   map_subtitle - map subtitle
 
 map_kgc <- function (result, file_name, map_subtitle){
- 
   map <- tm_shape(result)+
             tm_graticules(n.x = 5, n.y = 5, alpha = 0.6)+
             tm_raster(
@@ -71,7 +90,7 @@ map_kgc <- function (result, file_name, map_subtitle){
                 levels.drop = TRUE
               ), 
               col.legend = tm_legend(title = "Legend"))+
-            tm_title("Koeppen-Geiger Climate Classifications of Hawaii", 
+            tm_title("Koppen-Geiger Climate Classifications of Hawaii", 
                      size = 1.5, position = tm_pos_out("center", "top")) +
             tm_title(map_subtitle, 
                      size = 0.8, position = tm_pos_out("center", "top")) +
@@ -81,19 +100,19 @@ map_kgc <- function (result, file_name, map_subtitle){
   print(map)
 }
 
-#--------RUN KGC---------------------------------------------------------------
-# Runs the full 3 letter workflow: classifies, saves .tif map, saves .png map
+# Runs the full 3-letter workflow: classifies, saves .tif map, saves .png map
 #
 # Inputs: 
-    # temp - 12-layer monthly temperature raster
-    # prcp - 12-layer monthly precip raster
-    #file name - output path without extension
-    # map_subtitle - map subtitle
+#   temp - 12-layer monthly temperature raster, or path to a 12-layer file
+#   prcp - 12-layer monthly precipitation raster, or path to a 12-layer file
+#   file_name - output path without extension
+#   map_subtitle - map subtitle (based on input data)
 
 run_kgc <- 
   function (temp, prcp, file_name, map_subtitle) {
     if(is.character(temp)) temp <- rast(temp)
     if(is.character(prcp)) prcp <- rast(prcp)
+    #converts 0-360 longitudes(used by the future data) to -180-180
     if(xmin(temp) > 180) temp <- shift(temp, dx = -360)
     if(xmin(prcp) > 180) prcp <- shift(prcp, dx = -360)
     result <- classify_kgc(temp, prcp, file_name)
@@ -102,12 +121,13 @@ run_kgc <-
   }
 
 
-#-------------------------MAJOR CLASSES-----------------------------------------
-# Converts a 3-letter Koppen Geiger map (codes 1-30) to major classes (1-5)
-# using the first letter of each class name
+# MAJOR CLASSES ===============================================================
+# Converts a 3-letter classification (codes 1-30) to major classes (codes 1-5)
+# using the first letter of each class name, and saves the .tif
 #
 # Inputs: 
-#   x - classification raster with codes from full_key
+#   x - 3-letter classification raster (codes from all_key)
+#   file_name - output path without extension
 
 to_major <- function(x, file_name) {
   first_letter <- substr(all_key$class_name, 1, 1)
@@ -121,7 +141,13 @@ to_major <- function(x, file_name) {
   result
 }
 
-#Maps a major-class classification and saves the .png
+# Maps a major-class classification and saves the .png
+#
+# Inputs: 
+#   x - major class raster (output of to_major)
+#   file_name - output path without extension
+#   map_subtitle - map subtitle
+
 map_major <- function(x, file_name, map_subtitle) {
   map <- tm_shape(x)+
     tm_graticules(n.x = 5, n.y = 5, alpha = 0.6)+
@@ -132,7 +158,7 @@ map_major <- function(x, file_name, map_subtitle) {
         levels.drop = TRUE
       ), 
       col.legend = tm_legend(title = "Legend"))+
-    tm_title("Major Koeppen-Geiger Climate Classes of Hawaii", 
+    tm_title("Major Koppen-Geiger Climate Classes of Hawaii", 
              size = 1.5, position = tm_pos_out("center", "top")) +
     tm_title(map_subtitle, 
              size = 0.8, position = tm_pos_out("center", "top")) +
@@ -142,12 +168,12 @@ map_major <- function(x, file_name, map_subtitle) {
   print(map)
 }
   
-# Runs the full major class-class workflow: convert, save .tif map, save .png
+# Runs the full major-class workflow: convert, save .tif, save .png
 #
 # Inputs: 
-    # x - 3-letter clasification raster
-    # file_name - ouput path without extension
-    # map_subtitle - map subtitle
+#   x - 3-letter classification raster
+#   file_name - output path without extension
+#   map_subtitle - map subtitle
   
 run_major <- function(x, file_name, map_subtitle){
   result <- to_major(x, file_name)

@@ -9,7 +9,7 @@ library(terra)
 library(sf)
 library(tidyverse)
 #source for functions for area 
-source("Holdridge/R/functions_area.R")
+source("R/functions_area.R")
 
 # DATA =========================================================================
 #read in shps

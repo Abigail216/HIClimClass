@@ -1,10 +1,12 @@
 #--------INFO-------------------------------------------------------------------
-#functions for calculating area for Holdridge Life Zones (HLZs)
+# Functions for calculating area for all types of classification .tifs
 #-------------------------------------------------------------------------------
 #PACKAGES ======================================================================
 library(terra)
 library(exactextractr)
 library(purrr)
+library(dplyr)
+
 #summarize area by zones function 
 summarize_zone_area <- function(data, summary, name, area_sqkm, suffix, group) {
   summary$zone_name <- name
@@ -41,7 +43,7 @@ summarize_state_area <- function(data, state, suffix) {
     group_by(value) |>
     summarise(area = sum(coverage_area) / 1e6, .groups = "drop") |>
     mutate(
-      area_sq_km = hawaii$area_sq_km,
+      area_sq_km = state$area_sq_km,
       pct_state  = 100 * area / area_sq_km
     ) |>
     select(value, area, pct_state)
