@@ -12,9 +12,9 @@ library(macroBiome)
 
 #DATA ==========================================================================
 #laading in list of contemporary tiffs 
-temps_12_con <- list.files("data_raw/contemporary_mean_monthly_air_temperature", 
+temps_12_con <- list.files("Data/contemporary_mean_monthly_air_temperature", 
                            pattern = "\\.tif$", full.names = TRUE)
-precips_12_con <- list.files("data_raw/contemporary_mean_monthly_rainfall", 
+precips_12_con <- list.files("Data/contemporary_mean_monthly_rainfall", 
                              pattern = "\\.tif$", full.names = TRUE)
 #stacking monthly tiffs into annual contemporary raster stack
 temp_con <- rast(temps_12_con)
@@ -22,38 +22,38 @@ precip_con <- rast(precips_12_con)
 
 #loading in future predictions 
 temp_end_126 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_END_ssp126_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp126_MONTHLY_tas_mean.tif")
 temp_end_245 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_END_ssp245_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp245_MONTHLY_tas_mean.tif")
 temp_end_370 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_END_ssp370_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp370_MONTHLY_tas_mean.tif")
 temp_end_585 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_END_ssp585_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp585_MONTHLY_tas_mean.tif")
 temp_mid_126 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_MID_ssp126_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp126_MONTHLY_tas_mean.tif")
 temp_mid_245 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_MID_ssp245_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp245_MONTHLY_tas_mean.tif")
 temp_mid_370 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_MID_ssp370_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp370_MONTHLY_tas_mean.tif")
 temp_mid_585 <- rast(
-  "data_raw/Thrasher_etal_Projections/temperature/MME_MID_ssp585_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp585_MONTHLY_tas_mean.tif")
 
 prec_end_126 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_END_ssp126_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp126_MONTHLY_pr_mean.tif")
 prec_end_245 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_END_ssp245_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp245_MONTHLY_pr_mean.tif")
 prec_end_370 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_END_ssp370_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp370_MONTHLY_pr_mean.tif")
 prec_end_585 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_END_ssp585_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp585_MONTHLY_pr_mean.tif")
 prec_mid_126 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_MID_ssp126_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp126_MONTHLY_pr_mean.tif")
 prec_mid_245 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_MID_ssp245_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp245_MONTHLY_pr_mean.tif")
 prec_mid_370 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_MID_ssp370_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp370_MONTHLY_pr_mean.tif")
 prec_mid_585 <- rast(
-  "data_raw/Thrasher_etal_Projections/rainfall/MME_MID_ssp585_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp585_MONTHLY_pr_mean.tif")
 
 #CLASSIFY ======================================================================
 #contemporary
@@ -94,29 +94,29 @@ plot(END_SSP585)
 
 #EXPORT =======================================================================
 #contemporary
-writeRaster(result1_con, "Data/Holdridge/holdridge_contemporary.tif",
+writeRaster(result1_con, "Holdridge/results/holdridge_contemporary.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP126
-writeRaster(MID_SSP126, "Data/Holdridge/holdridge_mid_SSP126.tif",
+writeRaster(MID_SSP126, "Holdridge/results/holdridge_mid_SSP126.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP245
 writeRaster(MID_SSP245, "Data/Holdridge/holdridge_mid_SSP245.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP370
-writeRaster(MID_SSP370, "Data/Holdridge/holdridge_mid_SSP370.tif",
+writeRaster(MID_SSP370, "Holdridge/results/holdridge_mid_SSP370.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP585
-writeRaster(MID_SSP585, "Data/Holdridge/holdridge_mid_SSP585.tif",
+writeRaster(MID_SSP585, "Holdridge/results/holdridge_mid_SSP585.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP126
-writeRaster(END_SSP126, "Data/Holdridge/holdridge_end_SSP126.tif",
+writeRaster(END_SSP126, "Holdridge/results/holdridge_end_SSP126.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP 245
-writeRaster(END_SSP245, "Data/Holdridge/holdridge_end_SSP245.tif",
+writeRaster(END_SSP245, "Holdridge/results/holdridge_end_SSP245.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP370
-writeRaster(END_SSP370, "Data/Holdridge/holdridge_end_SSP370.tif",
+writeRaster(END_SSP370, "Holdridge/results/holdridge_end_SSP370.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
 #Mid SSP585
-writeRaster(END_SSP585, "Data/Holdridge//holdridge_end_SSP585.tif",
+writeRaster(END_SSP585, "Holdridge/results/holdridge_end_SSP585.tif",
             datatype = "INT1U", NAflag = 255, overwrite = TRUE)
