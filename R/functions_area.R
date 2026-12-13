@@ -8,6 +8,10 @@ library(purrr)
 library(dplyr)
 
 #summarize area by zones function 
+#name refers to the name of the zones (island names, elevation band, etc.)
+#area_sqkm refers to the area field for the zones 
+#suffix referes to if it is contemporary, or a future scenario 
+#group refers to what type of of zone it is 
 summarize_zone_area <- function(data, summary, name, area_sqkm, suffix, group) {
   summary$zone_name <- name
   summary$zone_area <- area_sqkm
