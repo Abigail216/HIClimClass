@@ -8,28 +8,28 @@ library(sf)
 library(tidyverse)
 library(openxlsx)
 #source for functions for area 
-source("Thornthwaite/R/functions_area.R")
+source("R/functions_area.R")
 
 #DATA ==========================================================================
 #read in islands
 state <- st_read("Data/HI_Statebounds_WGS84/hawaii_statebounds.shp")
 
 #read in future climatologies
-ssp126_mid_thorn <- rast("Data/Thornthwaite/MID_ssp126_thornthwaite_classification.tif")
+ssp126_mid_thorn <- rast("Thornthwaite/results/MID_ssp126_thornthwaite_classification.tif")
 ssp126_mid_thorn <- terra::rotate(ssp126_mid_thorn) 
-ssp245_mid_thorn <- rast("Data/Thornthwaite/MID_ssp245_thornthwaite_classification.tif")
+ssp245_mid_thorn <- rast("Thornthwaite/results/MID_ssp245_thornthwaite_classification.tif")
 ssp245_mid_thorn <- terra::rotate(ssp245_mid_thorn) 
-ssp370_mid_thorn <- rast("Data/Thornthwaite/MID_ssp370_thornthwaite_classification.tif")
+ssp370_mid_thorn <- rast("Thornthwaite/results/MID_ssp370_thornthwaite_classification.tif")
 ssp370_mid_thorn <- terra::rotate(ssp370_mid_thorn) 
-ssp585_mid_thorn <- rast("Data/Thornthwaite/MID_ssp585_thornthwaite_classification.tif")
+ssp585_mid_thorn <- rast("Thornthwaite/results/MID_ssp585_thornthwaite_classification.tif")
 ssp585_mid_thorn <- terra::rotate(ssp585_mid_thorn) 
-ssp126_end_thorn <- rast("Data/Thornthwaite/END_ssp126_thornthwaite_classification.tif")
+ssp126_end_thorn <- rast("Thornthwaite/results/END_ssp126_thornthwaite_classification.tif")
 ssp126_end_thorn <- terra::rotate(ssp126_end_thorn) 
-ssp245_end_thorn <- rast("Data/Thornthwaite/END_ssp245_thornthwaite_classification.tif")
+ssp245_end_thorn <- rast("Thornthwaite/results/END_ssp245_thornthwaite_classification.tif")
 ssp245_end_thorn <- terra::rotate(ssp245_end_thorn)
-ssp370_end_thorn <- rast("Data/Thornthwaite/END_ssp370_thornthwaite_classification.tif")
+ssp370_end_thorn <- rast("Thornthwaite/results/END_ssp370_thornthwaite_classification.tif")
 ssp370_end_thorn <- terra::rotate(ssp370_end_thorn)
-ssp585_end_thorn <- rast("Data/Thornthwaite/END_ssp585_thornthwaite_classification.tif")
+ssp585_end_thorn <- rast("Thornthwaite/results/END_ssp585_thornthwaite_classification.tif")
 ssp585_end_thorn <- terra::rotate(ssp585_end_thorn) 
 
 # create thornthwaite lookup table 

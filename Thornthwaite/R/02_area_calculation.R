@@ -9,7 +9,7 @@ library(terra)
 library(sf)
 library(tidyverse)
 #source for functions for area 
-source("Thornthwaite/R/functions_area.R")
+source("R/functions_area.R")
 
 #DATA ==========================================================================
 #read in shps
@@ -19,9 +19,9 @@ climate_divisions <- st_read("Data/HI_Clim_Divs/Hawaii_Climate_Divs.shp")
 elev_bands <- st_read("Data/elevation_polygons/elev_bands.shp")
 
 #read in contemporary thornthwaite classifications  
-contemporary_thorn <- rast("data/Thornthwaite/Contemporary_thornthwaite_classification.tif")
+contemporary_thorn <- rast("Thornthwaite/results/Contemporary_thornthwaite_classification.tif")
 #read in lookup table 
-thorn_lookup <- read.csv("data/Thornthwaite/classes_lookup.csv")
+thorn_lookup <- read.csv("Data/Thornthwaite/classes_lookup.csv")
 
 #CALCULATE STATS ==============================================================
 #calculate area of each thornthwaite class (entire state)

@@ -39,10 +39,10 @@ summarize_state_area <- function(data, state, suffix) {
   )[[1]] |>
     filter(!is.na(value)) |>
     group_by(value) |>
-    summarise(area = sum(coverage_area) / 1e6, .groups = "drop") |>
+    summarise(area = round(sum(coverage_area) / 1e6, 4), .groups = "drop") |>
     mutate(
       area_sq_km = state$area_sq_km,
-      pct_state  = 100 * area / area_sq_km
+      pct_state  = round((100 * area / area_sq_km), 4)
     ) |>
     select(value, area, pct_state)
   
