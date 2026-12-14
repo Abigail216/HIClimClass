@@ -11,7 +11,7 @@ library(terra)
 library(macroBiome)
 
 #DATA ==========================================================================
-#laading in list of contemporary tiffs 
+#loading in list of contemporary tiffs 
 temps_12_con <- list.files("Data/contemporary_mean_monthly_air_temperature", 
                            pattern = "\\.tif$", full.names = TRUE)
 precips_12_con <- list.files("Data/contemporary_mean_monthly_rainfall", 

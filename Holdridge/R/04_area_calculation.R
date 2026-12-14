@@ -8,34 +8,34 @@
 library(terra)
 library(sf)
 library(tidyverse)
+
 #source for functions for area 
 source("R/functions_area.R")
-
 # DATA =========================================================================
 #read in shps
-hi_statebounds <- st_read("Data/HI_Statebounds_WGS84/hawaii_statebounds.shp")
-islands <- st_read("Data/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
-climate_divisions <- st_read("Data/HI_ClimateDivisions/ClimDiv12_polygon_clip.shp")
-elev_bands <- st_read("Data/elevation_polygons/elev_bands.shp")
+hi_statebounds <- st_read("GIS_Layers/HI_Statebounds_WGS84/hawaii_statebounds.shp")
+islands <- st_read("GIS_Layers/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
+climate_divisions <- st_read("GIS_Layers/HI_Clim_Divs/Hawaii_Climate_Divs.shp")
+elev_bands <- st_read("GIS_Layers/elevation_polygons/elev_bands.shp")
 
 #import contemporary holdridge classification
-contemp_hold <- rast("Data/holdridge_contemporary.tif")
+contemp_hold <- rast("Holdridge/data/holdridge_contemporary.tif")
 #read in holdridge lookup table 
-hold_lookup <- read_csv("Data/Holdridge/holdridge_lookup.csv")
+hold_lookup <- read_csv("Holdridge/data/holdridge_contemporary_lookup.csv")
 
 #CALCULATE STATS ==============================================================
 #area calculation island zones contemporary
 contemp_hold_islands <- summarize_zone_area(contemp_hold, islands, islands$Name, 
                                             islands$area_sq_km, "contemp", "island")
 #area calculation climate divisions contemporary
-contemp_hold_clim_divs <- summarize_zone_area(contemp_hold, hi_clim_divs, 
-                                              hi_clim_divs$Id, 
-                                              hi_clim_divs$area_sqkm, "contemp", 
+contemp_hold_clim_divs <- summarize_zone_area(contemp_hold, climate_divisions, 
+                                              climate_divisions$Id, 
+                                              climate_divisions$area_sqkm, "contemp", 
                                               "climate division")
-#area calculation climate divisions contemporary
+#area calculation elevation bands contemporary
 contemp_hold_elev_bands <- summarize_zone_area(contemp_hold, elev_bands, 
-                                              hi_clim_divs$Id, 
-                                              hi_clim_divs$area_sqkm, "contemp", 
+                                              elev_bands$band, 
+                                              elev_bands$area_km2, "contemp", 
                                               "elevation band")
 #area calculation statewide 
 contemp_hold_state <- summarize_state_area(contemp_hold, hi_statebounds, "contemp")
@@ -63,6 +63,6 @@ write.csv(contemp_hold_clim_divs,
 write.csv(contemp_hold_state, 
           "Holdridge/results/hold_stats_contemporary.csv",
           row.names = FALSE)
-write.csv(contemp_elev_stats, 
+write.csv(contemp_hold_elev_bands, 
           "Holdridge/results/hold_stats_elevation_contemporary.csv",
           row.names = FALSE)
