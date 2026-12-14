@@ -15,6 +15,8 @@ library(sf)
 library(tidyverse)
 library(openxlsx)
 library(reticulate)
+py_require("rasterio")
+py_require("pandas")
 
 #FOLDER SETUP ==================================================================
 #create thornthwaire results folder if it does not exist
