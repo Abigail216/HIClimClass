@@ -1,6 +1,6 @@
 #-------------------INFO--------------------------------------------------------
 #This is the pipeline for the Holdridge Life Zones (HLZs) classififications
-#1 loads necessary packages and 
+#1 loads necessary packages
 #2 It runs the classifications for the HLZs
 #3 Calculates area statistics for the state, each island, climate divisions, 
 #and elevation bands for the contemporary data 
