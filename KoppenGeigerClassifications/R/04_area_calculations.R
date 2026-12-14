@@ -13,15 +13,15 @@ source("R/functions_area.R")
 
 # DATA =========================================================================
 #read in shps
-hi_statebounds <- st_read("Data/HI_Statebounds_WGS84/hawaii_statebounds.shp")
-islands <- st_read("Data/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
+hi_statebounds <- st_read("GIS_Layers/HI_Statebounds_WGS84/hawaii_statebounds.shp")
+islands <- st_read("GIS_Layers/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
 climate_divisions <- st_read("GIS_Layers/HI_Clim_Divs/Hawaii_Climate_Divs.shp")
 elev_bands <- st_read("GIS_Layers/elevation_polygons/elev_bands.shp")
 
-#import contemporary holdridge classification
+#import contemporary KGCs
 contemp_koppen <- rast("KoppenGeigerClassifications/results/classifications/all/contemporary_kgc.tif")
-#read in holdridge lookup table 
-koppen_lookup <- read_csv("KoppenGeigerClassifications/results/classifications/all/kgc_lookup.csv")
+source("KoppenGeigerClassifications/R/00_keys.R")
+koppen_lookup <- all_key
 
 #CALCULATE STATS ==============================================================
 #area calculation island zones contemporary
@@ -40,16 +40,16 @@ contemp_elev_bands <- summarize_zone_area(contemp_koppen, elev_bands,
 #area calculation statewide 
 contemp_state <- summarize_state_area(contemp_koppen, hi_statebounds, "contemp")
 
-#join HLZs to island zones area 
+#join KGC to island zones area 
 contemp_islands <- left_join(contemp_islands, koppen_lookup, 
                                   by = c("value" = "class_code"))
-#join HLZs to climate division zones area 
+#join KGC to climate division zones area 
 contemp_clim_divs <- left_join(contemp_clim_divs, koppen_lookup, 
                                     by = c("value" = "class_code"))
-#join HLZs to statewide area 
+#join KGC to statewide area 
 contemp_state <- left_join(contemp_state, koppen_lookup, 
                                 by = c("value" = "class_code"))
-#join HLZs to statewide area 
+#join KGC to statewide area 
 contemp_elev_bands <- left_join(contemp_elev_bands, koppen_lookup, 
                                      by = c("value" = "class_code"))
 

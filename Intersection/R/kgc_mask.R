@@ -12,7 +12,7 @@ kgc_levels <- data.frame(
 levels(kgc) <- kgc_levels
 
 
-thorn <- rast("Intersection/data/Contemporary_thornthwaite_classification.tif")
+thorn <- rast("Intersection/data/CORRECT_Contemporary_thornthwaite_classification.tif")
 thorn_levels <- read.csv("Intersection/data/classes_lookup.csv")[, c("color_id", "class_label")]
 levels(thorn) <- thorn_levels
 
@@ -43,6 +43,7 @@ masked_area <- function(kgc_contemp, thorn_contemp,
 
 df_list <- lapply(kgc_levels$name, function(k) masked_area(kgc, thorn, hold, k))
 df_all <- do.call(rbind, df_list)
+write.csv(df_all, "Intersection/results/kgc_intersections_table.csv", row.names = FALSE)
 df_all <- df_all[df_all$kgc != "E", ]
   
 

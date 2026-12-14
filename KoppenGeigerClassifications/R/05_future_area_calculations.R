@@ -6,15 +6,18 @@ library(terra)
 library(sf)
 library(tidyverse)
 library(openxlsx)
-library(dpylr)
 #source for functions for area
 source("R/functions_area.R")
 
 #DATA ==========================================================================
-#read in islands
-hawaii <- st_read("Data/HI_Statebounds_WGS84/hawaii_statebounds.shp")
+#read in shps
+hawaii <- st_read("GIS_Layers/HI_Statebounds_WGS84/hawaii_statebounds.shp")
+islands <- st_read("GIS_Layers/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
+climate_divisions <- st_read("GIS_Layers/HI_Clim_Divs/Hawaii_Climate_Divs.shp")
+elev_bands <- st_read("GIS_Layers/elevation_polygons/elev_bands.shp")
 
-#read in future HLZs 
+
+#read in future KGCs
 #mid-century
 ssp126_mid_kg <- rast("KoppenGeigerClassifications/results/classifications/all/ssp126_mid_kgc.tif")
 ssp245_mid_kg <- rast("KoppenGeigerClassifications/results/classifications/all/ssp245_mid_kgc.tif")
@@ -26,8 +29,8 @@ ssp245_end_kg <- rast("KoppenGeigerClassifications/results/classifications/all/s
 ssp370_end_kg <- rast("KoppenGeigerClassifications/results/classifications/all/ssp370_end_kgc.tif")
 ssp585_end_kg <- rast("KoppenGeigerClassifications/results/classifications/all/ssp585_end_kgc.tif")
 
-#read in holdridge lookup key
-kg_lookup <- read_csv("KoppenGeigerClassifications/results/classifications/all/kgc_lookup.csv")
+source("KoppenGeigerClassifications/R/00_keys.R")
+kg_lookup <- all_key
 
 #CALCULATE STATS ===============================================================
 #mid-century 
