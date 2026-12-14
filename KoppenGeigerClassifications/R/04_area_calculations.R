@@ -13,8 +13,8 @@ source("R/functions_area.R")
 
 # DATA =========================================================================
 #read in shps
-hi_statebounds <- st_read("GIS_Layers/HI_Statebounds_WGS84/hawaii_statebounds.shp")
-islands <- st_read("GIS_Layers/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
+hi_statebounds <- st_read("Data/HI_Statebounds_WGS84/hawaii_statebounds.shp")
+islands <- st_read("Data/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
 climate_divisions <- st_read("GIS_Layers/HI_Clim_Divs/Hawaii_Climate_Divs.shp")
 elev_bands <- st_read("GIS_Layers/elevation_polygons/elev_bands.shp")
 

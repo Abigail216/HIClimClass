@@ -35,59 +35,59 @@ legacy_kgc <- run_kgc(legacy_temp, legacy_prcp, "KoppenGeigerClassifications/res
 
 #contemporary climatologies
 
-contemp_temp <- load_source("KoppenGeigerClassifications/data/temperature/contemporary",
+contemp_temp <- load_source("Data/contemporary_mean_monthly_air_temperature",
                             "contemporary_climatology_mean_air_temperature_mean_monthly_statewide_%s.tif", 
                             "lower", "T")
-contemp_prcp <- load_source("KoppenGeigerClassifications/data/rainfall/contemporary",
+contemp_prcp <- load_source("Data/contemporary_mean_monthly_rainfall",
                             "contemporary_climatology_rainfall_mean_monthly_statewide_%s.tif", 
                             "lower", "P")
 contemp_kgc <- run_kgc(contemp_temp, contemp_prcp, "KoppenGeigerClassifications/results/classifications/all/contemporary_kgc", "Contemporary Climatologies" )
 
 #ssp126 mid
-ssp126_mid_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/mid/MME_MID_ssp126_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/mid/MME_MID_ssp126_MONTHLY_pr_mean.tif", 
+ssp126_mid_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_MID_ssp126_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp126_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp126_mid_kgc", 
         "SSP1-2.6 Mid-Century")
 
 
 #ssp245 mid
-ssp245_mid_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/mid/MME_MID_ssp245_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/mid/MME_MID_ssp245_MONTHLY_pr_mean.tif", 
+ssp245_mid_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_MID_ssp245_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp245_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp245_mid_kgc", 
         "SSP2-4.5 Mid-Century")
 
 #ssp370 mid
-ssp370_mid_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/mid/MME_MID_ssp370_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/mid/MME_MID_ssp370_MONTHLY_pr_mean.tif", 
+ssp370_mid_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_MID_ssp370_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp370_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp370_mid_kgc", 
         "SSP3-7.0 Mid-Century")
 
 #ssp585 mid
-ssp585_mid_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/mid/MME_MID_ssp585_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/mid/MME_MID_ssp585_MONTHLY_pr_mean.tif", 
+ssp585_mid_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_MID_ssp585_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp585_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp585_mid_kgc", 
         "SSP5-8.5 Mid-Century")
 
 #ssp126 end
-ssp126_end_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/end/MME_END_ssp126_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/end/MME_END_ssp126_MONTHLY_pr_mean.tif", 
+ssp126_end_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_END_ssp126_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp126_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp126_end_kgc", 
         "SSP1-2.6 End-of-Century")
 
 #ssp245 end
-ssp245_end_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/end/MME_END_ssp245_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/end/MME_END_ssp245_MONTHLY_pr_mean.tif", 
+ssp245_end_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_END_ssp245_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp245_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp245_end_kgc", 
         "SSP2-4.5 End-of-Century")
 
 #ssp370 end
-ssp370_end_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/end/MME_END_ssp370_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/end/MME_END_ssp370_MONTHLY_pr_mean.tif", 
+ssp370_end_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_END_ssp370_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp370_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp370_end_kgc", 
         "SSP3-7.0 End-of-Century")
 
 #ssp585 end
-ssp585_end_kgc <- run_kgc("KoppenGeigerClassifications/data/temperature/future/end/MME_END_ssp585_MONTHLY_tas_mean.tif", 
-        "KoppenGeigerClassifications/data/rainfall/future/end/MME_END_ssp585_MONTHLY_pr_mean.tif", 
+ssp585_end_kgc <- run_kgc("Data/Thrasher_etal_Projections/temp/MME_END_ssp585_MONTHLY_tas_mean_multiband.tif", 
+        "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp585_MONTHLY_pr_mean_multiband.tif", 
         "KoppenGeigerClassifications/results/classifications/all/ssp585_end_kgc", 
         "SSP5-8.5 End-of-Century")

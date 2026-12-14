@@ -13,15 +13,15 @@ library(tidyverse)
 source("R/functions_area.R")
 # DATA =========================================================================
 #read in shps
-hi_statebounds <- st_read("GIS_Layers/HI_Statebounds_WGS84/hawaii_statebounds.shp")
-islands <- st_read("GIS_Layers/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
-climate_divisions <- st_read("GIS_Layers/HI_Clim_Divs/Hawaii_Climate_Divs.shp")
-elev_bands <- st_read("GIS_Layers/elevation_polygons/elev_bands.shp")
+hi_statebounds <- st_read("Data/HI_Statebounds_WGS84/hawaii_statebounds.shp")
+islands <- st_read("Data/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
+climate_divisions <- st_read("Data/HI_Clim_Divs/Hawaii_Climate_Divs.shp")
+elev_bands <- st_read("Data/elevation_polygons/elev_bands.shp")
 
 #import contemporary holdridge classification
-contemp_hold <- rast("Holdridge/data/holdridge_contemporary.tif")
+contemp_hold <- rast("Holdridge/results/holdridge_contemporary.tif")
 #read in holdridge lookup table 
-hold_lookup <- read_csv("Holdridge/data/holdridge_contemporary_lookup.csv")
+hold_lookup <- read_csv("Holdridge/results/holdridge_lookup.csv")
 
 #CALCULATE STATS ==============================================================
 #area calculation island zones contemporary

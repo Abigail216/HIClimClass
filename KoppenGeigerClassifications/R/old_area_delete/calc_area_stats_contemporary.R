@@ -10,9 +10,9 @@ source("scripts/macroBiome.R")
 
 # SETUP ===========================================================================
 # read in shps
-islands <- st_read("HI_KGC layers/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
-climate_divisions <- st_read("HI_KGC layers/HI_ClimateDivisions/ClimDiv12_polygon_clip.shp")
-elev_bands <- st_read("HI_KGC layers/elev_contours/elev_bands.shp")
+islands <- st_read("Data/hawaii_coastline_WGS84_shp/coastline_hawaii_WGS84.shp")
+climate_divisions <- st_read("Data/HI_ClimateDivisions/ClimDiv12_polygon_clip.shp")
+elev_bands <- st_read("Data/elev_contours/elev_bands.shp")
 
 # transform crs 
 st_transform(elev_bands, "EPSG:4326")
@@ -57,34 +57,34 @@ calc_class_areas_by_poly <- function(shp, ID_column, ID_of_interest, raster){
 
 # CALCULATE STATS =================================================================
 # calculate area of each kg class (entire state)
-kg_class_areas <- calc_class_areas(contemporary_kgc)
+kg_class_areas <- calc_class_areas(contemp_koppen)
 
 # calculate area of each kg class by island
 
 kauai <- calc_class_areas_by_poly(shp = islands, 
                                      ID_column = "Name", 
                                      ID_of_interest = "Kauai", 
-                                     raster = contemporary_kgc)
+                                     raster = contemp_koppen)
 oahu <- calc_class_areas_by_poly(shp = islands, 
                                  ID_column = "Name", 
                                  ID_of_interest = "O'ahu", 
-                                 raster = contemporary_kgc)
+                                 raster = contemp_koppen)
 molokai <- calc_class_areas_by_poly(shp = islands, 
                                  ID_column = "Name", 
                                  ID_of_interest = "Moloka'i", 
-                                 raster = contemporary_kgc)
+                                 raster = contemp_koppen)
 maui <- calc_class_areas_by_poly(shp = islands, 
                                  ID_column = "Name", 
                                  ID_of_interest = "Maui", 
-                                 raster = contemporary_kgc)
+                                 raster = contemp_koppen)
 lanai <- calc_class_areas_by_poly(shp = islands, 
                                  ID_column = "Name", 
                                  ID_of_interest = "Lana'i", 
-                                 raster = contemporary_kgc)
+                                 raster = contemp_koppen)
 hawaii <- calc_class_areas_by_poly(shp = islands, 
                                  ID_column = "Name", 
                                  ID_of_interest = "Hawai'i", 
-                                 raster = contemporary_kgc)
+                                 raster = contemp_koppen)
 island_stats <- list(
   "Kaua'i" = kauai, 
   "O'ahu" = oahu, 
@@ -122,7 +122,7 @@ elev_stats <- list(
   "2200" = elev_2200
 )
 # EXPORT ============================================================================= 
-openxlsx::write.xlsx(island_stats, file = "results/kg_island_stats_contemporary.xlsx", overwrite = TRUE)
+openxlsx::write.xlsx(island_stats, file = "KoppenGeigerClassifications/results/kg_island_stats_contemporary.xlsx", overwrite = TRUE)
 openxlsx::write.xlsx(climdiv_stats, file = "results/kg_climdiv_stats_contemporary.xlsx", overwrite = TRUE)
 openxlsx::write.xlsx(elev_stats, file = "results/kg_elev_stats_contemporary.xlsx", overwrite = TRUE)
 openxlsx::write.xlsx(kg_class_areas, file = "results/kg_stats_contemporary.xlsx", overwrite = TRUE)
