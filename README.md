@@ -1,19 +1,26 @@
-# HIClimClass: Köppen-Geiger Climate Classification of Hawaiʻi
+# HIClimClass: Köppen-Geiger Classifications (KGCs), Holdridge Life Zones (HLZs), and Thornthwaite Climate Classification of Hawaiʻi
 
 The code classifies every grid cell in Hawaiʻi into a
-**Köppen-Geiger climate zone** using mean monthly rainfall and mean monthly air temperature
-maps. It does this for the **legacy** and **contemporary** climatologies and for **eight future
-climate scenarios** (four SSPs, each for mid-century and end of century). It then simplifies the
-maps to the five major classes, maps how classes change between scenarios, and calculates area
-statistics for the paper's tables and figures.
-
-![Contemporary Köppen-Geiger map](KoppenGeigerClassifications/results/classifications/all/contemporary_kgc.png)
+**Köppen-Geiger climate zone**, **Holdridge Life Zone (HLZ)**, and **Thornthwaite climate zone**
+using mean monthly rainfall and mean monthly air temperature
+maps. It does this for **contemporary** climatologies and for **eight future climate scenarios**
+(four SSPs, each for mid-century and end of century). The package also calculates the 
+area statistics for the state, the islands, the climate divisions, and the elevation bands
+for the climate zones. It also determines the change between the contemporary climate
+classifications and the future climate scenarios. 
 
 ## What the code does
 
-The Köppen-Geiger system groups climates by their yearly cycle of temperature and precipitation.
-Examples are tropical rainforest (Af), monsoon (Am), and hot steppe (BSh). The workflow has a
-main pipeline of three numbered steps, followed by analysis scripts for the paper.
+The Köppen-Geiger system groups climates by their yearly cycle of temperature and 
+precipitation. Examples are tropical rainforest (Af), monsoon (Am), and hot steppe (BSh).  
+HLZs are defined by three climatic variables: mean annual biotemperature (°C), total 
+annual precipitation (mm), and the ratio of potential evapotranspiration (PET) to 
+precipitation. The Thornthwaite climate classification is based on the water balance 
+between precipitation and PET, using a moisture index that compares water surplus 
+and deficit with PET, together with a temperature based thermal regime. 
+
+This package contains 3 pipelines (1 for each climate classification), that reproduce
+the results found in the paper. 
 
 **Main pipeline**
 
