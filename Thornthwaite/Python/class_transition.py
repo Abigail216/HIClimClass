@@ -38,7 +38,7 @@ def coarse_class_change(moisture_class, thermal_class,
     }
 
     profile.update(count=1)
-    with rasterio.open(f'{base_dir}/results/classchange_{ref_period}_to_{period}.tif', 'w', **profile) as dst:
+    with rasterio.open(f'{base_dir}/Thornthwaite/results/classchange_{ref_period}_to_{period}.tif', 'w', **profile) as dst:
         dst.write(combined,  1)  
         dst.update_tags(**custom_metadata)
 
@@ -48,10 +48,10 @@ base_dir = script_dir.parent
 
 # Files created by running thornthwaite_classification.py
 # CHANGE FOR DESIRED CHANGE TIME PERIODS
-contemp_mc = f"{base_dir}/results/Contemporary_moisture_class.tif"
+contemp_mc = f"{base_dir}/Thornthwaite/results/Contemporary_moisture_class.tif"
 contemp_tc = f"{base_dir}/results/Contemporary_thermal_class.tif"
 
-ssp126_mc = f"{base_dir}/results/END_ssp126_moisture_class.tif"
-ssp126_tc = f"{base_dir}/results/END_ssp126_thermal_class.tif"
+ssp126_mc = f"{base_dir}/Thornthwaite/results/END_ssp126_moisture_class.tif"
+ssp126_tc = f"{base_dir}/Thornthwaite/results/END_ssp126_thermal_class.tif"
 
 coarse_class_change(ssp126_mc, ssp126_tc, contemp_mc, contemp_tc,'END_ssp126', 'contemporary')

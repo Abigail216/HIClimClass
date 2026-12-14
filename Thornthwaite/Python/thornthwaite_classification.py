@@ -137,11 +137,11 @@ def thornthwaite_class(pet, pr, period):
         )
 
     # save moisture class into its own tif file
-    with rasterio.open(f'{base_dir}/results/{period}_moisture_class.tif', 'w', **profile) as dst:
+    with rasterio.open(f'{base_dir}/Thornthwaite/results/{period}_moisture_class.tif', 'w', **profile) as dst:
             dst.write(np.asarray(moisture_class, dtype='float32'), 1)
 
     #  save thermal class into its own tif file
-    with rasterio.open(f'{base_dir}/results/{period}_thermal_class.tif', 'w', **profile) as dst:
+    with rasterio.open(f'{base_dir}/Thornthwaite/results/{period}_thermal_class.tif', 'w', **profile) as dst:
             dst.write(np.asarray(thermal_class, dtype='float32'), 1)
 
     # Create a named combined classification map using the class_name definition
@@ -210,7 +210,7 @@ base_dir = script_dir.parent
 
 #CHANGE FILE INPUTS AND PERIOD FOR EACH TIME PERIOD
 #create PET using temperature monthly means
-pet_stack = thornthwaite_pet(f'{base_dir}/data/contemp_temp_output.tif')
+pet_stack = thornthwaite_pet(f'{base_dir}/results/contemp_temp_output.tif')
 
 # use pet_stack and monthly precipitation totals to create Thornthwaite classes
-thornthwaite_class(pet=pet_stack, pr=f'{base_dir}/data/contemp_rain_output.tif', period='Contemporary') 
+thornthwaite_class(pet=pet_stack, pr=f'{base_dir}/results/contemp_rain_output.tif', period='Contemporary') 
