@@ -19,41 +19,41 @@ precips_12_con <- list.files("Data/contemporary_mean_monthly_rainfall",
 #stacking monthly tiffs into annual contemporary raster stack
 temp_con <- rast(temps_12_con)
 precip_con <- rast(precips_12_con) 
-
+"Data/Thrasher_etal_Projections/temp/MME_END_ssp126_MONTHLY_tas_mean_multiband.tif"
 #loading in future predictions 
 temp_end_126 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp126_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_END_ssp126_MONTHLY_tas_mean_multiband.tif")
 temp_end_245 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp245_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_END_ssp245_MONTHLY_tas_mean_multiband.tif")
 temp_end_370 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp370_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_END_ssp370_MONTHLY_tas_mean_multiband.tif")
 temp_end_585 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_END_ssp585_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_END_ssp585_MONTHLY_tas_mean_multiband.tif")
 temp_mid_126 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp126_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_MID_ssp126_MONTHLY_tas_mean_multiband.tif")
 temp_mid_245 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp245_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_MID_ssp245_MONTHLY_tas_mean_multiband.tif")
 temp_mid_370 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp370_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_MID_ssp370_MONTHLY_tas_mean_multiband.tif")
 temp_mid_585 <- rast(
-  "Data/Thrasher_etal_Projections/temperature/MME_MID_ssp585_MONTHLY_tas_mean.tif")
+  "Data/Thrasher_etal_Projections/temp/MME_MID_ssp585_MONTHLY_tas_mean_multiband.tif")
 
 prec_end_126 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp126_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp126_MONTHLY_pr_mean_multiband.tif")
 prec_end_245 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp245_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp245_MONTHLY_pr_mean_multiband.tif")
 prec_end_370 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp370_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp370_MONTHLY_pr_mean_multiband.tif")
 prec_end_585 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp585_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_END_ssp585_MONTHLY_pr_mean_multiband.tif")
 prec_mid_126 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp126_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp126_MONTHLY_pr_mean_multiband.tif")
 prec_mid_245 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp245_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp245_MONTHLY_pr_mean_multiband.tif")
 prec_mid_370 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp370_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp370_MONTHLY_pr_mean_multiband.tif")
 prec_mid_585 <- rast(
-  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp585_MONTHLY_pr_mean.tif")
+  "Data/Thrasher_etal_Projections/rainfall/MME_MID_ssp585_MONTHLY_pr_mean_multiband.tif")
 
 #CLASSIFY ======================================================================
 #contemporary

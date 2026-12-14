@@ -1,7 +1,7 @@
 library(terra)
 library(tmap)
 
-lookup <- read.csv("Holdridge/data/holdridge_audebert_lvl1_lookup.csv")
+lookup <- read.csv("Data/Holdridge/holdridge_audebert_lvl1_lookup.csv")
 lookup_lvl1 <- lookup[, c(1, 2)]
 lookup_ecozone <- lookup[,c(3, 4)]
 
