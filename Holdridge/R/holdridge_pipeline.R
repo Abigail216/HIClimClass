@@ -24,6 +24,7 @@ if (!dir.exists("Holdridge/results")){
 
 #HOLDRIDGE PIPELINE ============================================================
 source("Holdridge/R/01_classify.R")
-source("Holdridge/R/02_area_calculation.R")
+source("Holdridge/R/02_difference.R")
 source("Holdridge/R/03_future_area_calculation.R")
+source("Holdridge/R/04_area_calculation.R")
   
